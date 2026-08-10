@@ -1,0 +1,1110 @@
+{
+  "info": {
+    "_postman_id": "1eea29b6-645e-414b-8447-5fc286d90875",
+    "name": "CollectionForAPITesting",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56481006",
+    "_collection_link": "https://go.postman.co/collection/56481006-1eea29b6-645e-414b-8447-5fc286d90875?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GetStudent",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Assertion for the status code\r",
+              "pm.test('Verify that the showing status code is correct or not',function(){\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "//Assertion for the response time\r",
+              "pm.test('Verify that the showing reponse time is expected or not',function(){\r",
+              "    //pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    //pm.expect(pm.response.responseTime).to.be.above(2000);\r",
+              "    pm.expect(pm.response.responseTime).to.be.within(0,3500);\r",
+              "});\r",
+              "//Assertion for the file size\r",
+              "pm.test('Verify that the showing file size is expected or not',function(){\r",
+              "   //pm.expect(pm.response.responseSize).to.be.below(1000);\r",
+              "    pm.expect(pm.response.responseSize).to.be.above(1000);\r",
+              "});\r",
+              "//Assertion for checking booking id 10891983\r",
+              "pm.test('Verify that the student id 10891983 or not',function(){\r",
+              "   var responseBody=pm.response.json();\r",
+              "   var exists=responseBody.some(item=>item.id===10891983);\r",
+              "   pm.expect(exists).to.be.true;\r",
+              "\r",
+              "});\r",
+              "//Assertion for the data format\r",
+              "pm.test('Verify that the showing data format  is json or not',function(){\r",
+              "  pm.response.to.have.jsonBody();\r",
+              "});\r",
+              "//Assertion for checking booking id  existance\r",
+              "pm.test(\"Verify created Student ID  is exists\", function () {\r",
+              "    var responseBody = pm.response.json();\r",
+              "    var studentId = Number(pm.environment.get(\"id\"));\r",
+              "    console.log(\"Curreent Student ID:\", studentId);\r",
+              "    var exists = responseBody.some(function(item) {\r",
+              "        return item.id === studentId;\r",
+              "    });\r",
+              "    pm.expect(exists).to.be.true;\r",
+              "});\r",
+              "//Assertion for the showing total number in console\r",
+              "pm.test('Verify that the total number of  Student IDs showing in console',function(){\r",
+              "var responseBody=pm.response.json();\r",
+              "console.log(\"Total Student IDs:\", responseBody.length);\r",
+              "\r",
+              "});\r",
+              "//Assertion for the total number of booking ids\r",
+              "pm.test('Verify that the Student IDs are available',function(){\r",
+              "   var responseBody=pm.response.json();\r",
+              "    //pm.expect(responseBody.length).to.eql(8050);\r",
+              "    pm.expect(responseBody.length).to.be.above(0);\r",
+              "})\r",
+              "pm.test('Verify that the Student IDs are available',function(){\r",
+              "    var responseBody=pm.response.json();\r",
+              "    pm.expect(responseBody.length).to.be.a(\"number\");\r",
+              "})\r",
+              "var responseBody=pm.response.json();\r",
+              "pm.test(\"Verify that the displaying total Student IDs\", function () {\r",
+              "    pm.expect(responseBody.length).to.be.above(0);\r",
+              "});\r",
+              "//Assertion for displaying all ids\r",
+              "pm.test(\"Verify that all Student IDs are displaying in console\", function () {\r",
+              "    var responseBody = pm.response.json();\r",
+              "    responseBody.forEach(function(item) {\r",
+              "        console.log(\"Student ID:\", item.id);\r",
+              "    });\r",
+              "});\r",
+              "//Assertion for response validation\r",
+              "pm.test(\"Verify every object contains a id,firstname,middle name,lastname,date of birth\", function () {\r",
+              "    responseBody.forEach(item => {\r",
+              "        pm.expect(item).to.have.property(\"id\");\r",
+              "        pm.expect(item).to.have.property(\"first_name\");\r",
+              "        pm.expect(item).to.have.property(\"middle_name\");\r",
+              "        pm.expect(item).to.have.property(\"last_name\");\r",
+              "        pm.expect(item).to.have.property(\"date_of_birth\");\r",
+              "    });\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/studentsDetails",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "studentsDetails"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateStudent",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// for generate student id\r",
+              "var responseBody = pm.response.json();\r",
+              "pm.environment.set(\"id\", responseBody.id);\r",
+              "//console.log(\"Saved ID:\", pm.environment.get(\"id\"));\r",
+              "//Assertion for the status code\r",
+              "pm.test('Verify that the showing status code is correct or not',function(){\r",
+              "    pm.expect(pm.response.code).to.eql(201);\r",
+              "});\r",
+              "//Assertion for the response time\r",
+              "pm.test('Verify that the showing reponse time is expected or not',function(){\r",
+              "    //pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    pm.expect(pm.response.responseTime).to.be.within(200,3000);\r",
+              "});\r",
+              "//Assertion for the file size\r",
+              "pm.test('Verify that the showing file size is expected or not',function(){\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(1000);\r",
+              "});\r",
+              "var responseBody=pm.response.json();\r",
+              "//Assertion for firstname\r",
+              "pm.test('Verify that the showing firstname is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"fname\")).to.eql(responseBody.first_name);\r",
+              "});\r",
+              "//Assertion for middle name\r",
+              "pm.test('Verify that the showing middle name is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"m_name\")).to.eql(responseBody.middle_name);\r",
+              "});\r",
+              "//Assertion for lastname\r",
+              "pm.test('Verify that the showing last name is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"lname\")).to.eql(responseBody.last_name);\r",
+              "});\r",
+              "//Assertion for the date of birth\r",
+              "pm.test('Verify that the showing date of birth is correct or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"dob\")).to.eql(responseBody.date_of_birth);\r",
+              "});\r",
+              "//Assertion for the data format\r",
+              "pm.test('Verify that the showing data format  is json or not',function(){\r",
+              "  pm.response.to.have.jsonBody();\r",
+              "});\r",
+              "//Assertion for response validation\r",
+              "pm.test(\"Verify the response body contains required fields\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"id\");\r",
+              "    pm.expect(responseBody).to.have.property(\"first_name\");\r",
+              "    pm.expect(responseBody).to.have.property(\"middle_name\");\r",
+              "    pm.expect(responseBody).to.have.property(\"last_name\");\r",
+              "    pm.expect(responseBody).to.have.property(\"date_of_birth\");\r",
+              "});\r",
+              "//Assertion for student id\r",
+              "pm.test(\"Verify student ID is generated\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"id\");\r",
+              "    pm.expect(responseBody.id).to.be.a(\"number\");\r",
+              "    pm.expect(responseBody.id).to.be.above(0);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "//For the generate first name\r",
+              "var first_name=pm.variables.replaceIn('{{$randomNamePrefix}}');\r",
+              "pm.environment.set(\"fname\",first_name);\r",
+              "//For the generate middle name\r",
+              "var middle_name=pm.variables.replaceIn('{{$randomFirstName}}');\r",
+              "pm.environment.set(\"m_name\",middle_name);\r",
+              "//For the generate last name\r",
+              "var last_name=pm.variables.replaceIn('{{$randomLastName}}');\r",
+              "pm.environment.set(\"lname\",last_name);\r",
+              "//For generate date of birth\r",
+              "var currentYear = new Date().getFullYear();// Current year\r",
+              "// Random age between 18 and 30\r",
+              "var age = Math.floor(Math.random() * 13) + 18; //Math.floor(Math.random()*     (max - min + 1)) + min\r",
+              "// Random birth year\r",
+              "var year = currentYear - age;\r",
+              "// Random month (1-12)\r",
+              "var month = Math.floor(Math.random() * 12) + 1;\r",
+              "// Random day (1-28)\r",
+              "var day = Math.floor(Math.random() * 28) + 1;\r",
+              "// Create DOB where padStart is used for show 2 digit (month and day)\r",
+              "var date_of_birth = String(day).padStart(2, \"0\") + \"-\" + String(month).padStart(2, \"0\") + \"-\" + year;\r",
+              "//var date_of_birth = year + \"-\" + month + \"-\" + day;\r",
+              "//var date_of_birth = day + \"-\" + month + \"-\" + year;\r",
+              "pm.environment.set(\"dob\", date_of_birth);\r",
+              "//console.log(\"DOB:\", date_of_birth);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"first_name\": \"{{fname}}\",\r\n  \"middle_name\": \"{{m_name}}\",\r\n  \"last_name\": \"{{lname}}\",\r\n  \"date_of_birth\": \"{{dob}}\"\r\n}\r\n ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/studentsDetails",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "studentsDetails"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateStudent",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "//For the generate first name\r",
+              "var first_name=pm.variables.replaceIn('{{$randomNamePrefix}}');\r",
+              "pm.environment.set(\"fname\",first_name);\r",
+              "//For the generate middle name\r",
+              "var middle_name=pm.variables.replaceIn('{{$randomFirstName}}');\r",
+              "pm.environment.set(\"m_name\",middle_name);\r",
+              "//For the generate last name\r",
+              "var last_name=pm.variables.replaceIn('{{$randomLastName}}');\r",
+              "pm.environment.set(\"lname\",last_name);\r",
+              "//For generate date of birth\r",
+              "var currentYear = new Date().getFullYear();// Current year\r",
+              "// Random age between 18 and 30\r",
+              "var age = Math.floor(Math.random() * 13) + 18; //Math.floor(Math.random()*     (max - min + 1)) + min\r",
+              "// Random birth year\r",
+              "var year = currentYear - age;\r",
+              "// Random month (1-12)\r",
+              "var month = Math.floor(Math.random() * 12) + 1;\r",
+              "// Random day (1-28)\r",
+              "var day = Math.floor(Math.random() * 28) + 1;\r",
+              "// Create DOB where padStart is used for show 2 digit (month and day)\r",
+              "var date_of_birth = String(day).padStart(2, \"0\") + \"-\" + String(month).padStart(2, \"0\") + \"-\" + year;\r",
+              "//var date_of_birth = year + \"-\" + month + \"-\" + day;\r",
+              "//var date_of_birth = day + \"-\" + month + \"-\" + year;\r",
+              "pm.environment.set(\"dob\", date_of_birth);\r",
+              "//console.log(\"DOB:\", date_of_birth);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Assertion for the status code\r",
+              "pm.test('Verify that the showing status code is correct or not',function(){\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "})\r",
+              "//Assertion for the response time\r",
+              "pm.test('Verify that the showing reponse time is expected or not',function(){\r",
+              "    //pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    pm.expect(pm.response.responseTime).to.be.within(0,3500);\r",
+              "})\r",
+              "//Assertion for the file size\r",
+              "pm.test('Verify that the showing file size is expected or not',function(){\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(1000);\r",
+              "})\r",
+              "//Assertion for the data format\r",
+              "pm.test('Verify that the showing data format  is json or not',function(){\r",
+              "  pm.response.to.have.jsonBody();\r",
+              "})\r",
+              "//Assertion for status existance\r",
+              "var responseBody = pm.response.json();\r",
+              "\r",
+              "pm.test(\" Verify the response contains status\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"status\");\r",
+              "});\r",
+              "//Assertion for status value\r",
+              "pm.test(\"Verify the response conrains status value\",function(){\r",
+              "    pm.expect(responseBody.status).to.eql(\"true\");\r",
+              "})\r",
+              "//Assertion  for message existance      \r",
+              "pm.test(\" Verify the response contains msg\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"msg\");\r",
+              "})\r",
+              "//Assertion for success message\r",
+              "pm.test(\"Verify the response conrains success message\",function(){\r",
+              "    pm.expect(responseBody.msg).to.eql( \"update  data success\");\r",
+              "})\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": {{id}},\r\n    \"first_name\": \"{{fname}}\",\r\n    \"middle_name\": \"{{m_name}}\",\r\n    \"last_name\": \"{{lname}}\",\r\n    \"date_of_birth\": \"{{dob}}\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/studentsDetails/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "studentsDetails",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateStudent",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"id\": {{id}},\r\n    \"date_of_birth\": \"{{dob}}\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/studentsDetails/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "studentsDetails",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetSpecificStudent",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Assertion for the status code\r",
+              "pm.test('Verify that the showing status code is correct or not',function(){\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "//Assertion for the response time\r",
+              "pm.test('Verify that the showing reponse time is expected or not',function(){\r",
+              "    //pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    pm.expect(pm.response.responseTime).to.be.within(0,3500);\r",
+              "});\r",
+              "//Assertion for the file size\r",
+              "pm.test('Verify that the showing file size is expected or not',function(){\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(1000);\r",
+              "});\r",
+              "//Assertion for the data format\r",
+              "pm.test('Verify that the showing data format  is json or not',function(){\r",
+              "  pm.response.to.have.jsonBody();\r",
+              "});\r",
+              "//Assertion for status existance\r",
+              "var responseBody = pm.response.json();\r",
+              "pm.test(\" Verify the response contains status\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"status\");\r",
+              "});\r",
+              "//Assertion for status value when record is  found\r",
+              "pm.test(\"Verify the response contains status value true when record is  found\",function(){\r",
+              "    pm.expect(responseBody.status).to.eql(\"true\");\r",
+              "});\r",
+              "//Assertion for status value when record is not found\r",
+              "pm.test(\"Verify the response conrains status  value false when record is not found\", function () {\r",
+              "    pm.expect(responseBody.status).to.eql(\"false\");\r",
+              "});\r",
+              "//Assertion for success message when record is not found\r",
+              "pm.test(\"Verify the response contains a required message when record is not found\",function(){\r",
+              "    pm.expect(responseBody.msg).to.eql( \"No data Found\");\r",
+              "});\r",
+              "//Assertion for student id\r",
+              "pm.test(\"Verify student ID is generated\", function () {\r",
+              "    pm.expect(responseBody.data).to.have.property(\"id\");\r",
+              "    pm.expect(responseBody.data.id).to.be.a(\"number\");\r",
+              "    pm.expect(responseBody.data.id).to.be.above(0);\r",
+              "});\r",
+              "//var responseBody=pm.response.json();\r",
+              "//Assertion for firstname\r",
+              "pm.test('Verify that the showing firstname is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"fname\")).to.eql(responseBody.data.first_name);\r",
+              "});\r",
+              "//Assertion for middle name\r",
+              "pm.test('Verify that the showing middle name is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"m_name\")).to.eql(responseBody.data.middle_name);\r",
+              "});\r",
+              "//Assertion for lastname\r",
+              "pm.test('Verify that the showing last name is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"lname\")).to.eql(responseBody.data.last_name);\r",
+              "});\r",
+              "//Assertion for the date of birth\r",
+              "pm.test('Verify that the showing date of birth is correct or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"dob\")).to.eql(responseBody.data.date_of_birth);\r",
+              "});\r",
+              "//Assertion for response validation\r",
+              "pm.test(\"Verify the response body contains required fields\", function () {\r",
+              "    pm.expect(responseBody.data).to.have.property(\"id\");\r",
+              "    pm.expect(responseBody.data).to.have.property(\"first_name\");\r",
+              "    pm.expect(responseBody.data).to.have.property(\"middle_name\");\r",
+              "    pm.expect(responseBody.data).to.have.property(\"last_name\");\r",
+              "    pm.expect(responseBody.data).to.have.property(\"date_of_birth\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/studentsDetails/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "studentsDetails",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateTechnicalSKills",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Assertion for the status code\r",
+              "pm.test('Verify that the showing status code is correct or not',function(){\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "//Assertion for the response time\r",
+              "pm.test('Verify that the showing reponse time is expected or not',function(){\r",
+              "    //pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    pm.expect(pm.response.responseTime).to.be.within(0,3500);\r",
+              "});\r",
+              "//Assertion for the file size\r",
+              "pm.test('Verify that the showing file size is expected or not',function(){\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(1000);\r",
+              "});\r",
+              "//Assertion for the data format\r",
+              "pm.test('Verify that the showing data format  is json or not',function(){\r",
+              "  pm.response.to.have.jsonBody();\r",
+              "});\r",
+              "\r",
+              "//Assertion for status existance\r",
+              "var responseBody = pm.response.json();\r",
+              "pm.test(\" Verify the response contains status\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"status\");\r",
+              "});\r",
+              "//Assertion for status value\r",
+              "pm.test(\"Verify the response conrains status value\",function(){\r",
+              "    pm.expect(responseBody.status).to.eql(\"true\");\r",
+              "});\r",
+              "//Assertion  for message existance      \r",
+              "pm.test(\" Verify the response contains msg\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"msg\");\r",
+              "});\r",
+              "//Assertion for success message\r",
+              "pm.test(\"Verify the response conrains success message\",function(){\r",
+              "    pm.expect(responseBody.msg).to.eql( \"Add  data success\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "//For the generate language\r",
+              "var language1=pm.variables.replaceIn('{{$randomLocale}}');\r",
+              "pm.environment.set(\"lg1\",language1);\r",
+              "\r",
+              "var language2=pm.variables.replaceIn('{{$randomLocale}}');\r",
+              "pm.environment.set(\"lg2\",language2);\r",
+              "\r",
+              "var language3=pm.variables.replaceIn('{{$randomLocale}}');\r",
+              "pm.environment.set(\"lg3\",language3);\r",
+              "\r",
+              "//For the generate yearexp\r",
+              "var yearexp = Math.floor(Math.random() * 10) + 1;\r",
+              "console.log(\"Generated Number:\",yearexp);\r",
+              "pm.environment.set(\"yp\", yearexp);\r",
+              "\r",
+              "//For the generate lastused time\r",
+              "var lastused=pm.variables.replaceIn('{{$randomDatePast}}');\r",
+              "pm.environment.set(\"lu\",lastused);\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n    \"id\": {{id}}, \r\n    \"language\": \r\n    [ \r\n        \"{{lg1}}\", \r\n        \"{{lg2}}\",\r\n        \"{{lg3}}\" \r\n    ], \r\n    \"yearexp\": \"{{yp}}\", \r\n    \"lastused\": \"{{lu}}\",\r\n    \"st_id\": {{id}}\r\n} \r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/technicalskills",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "technicalskills"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateStudentAddress",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Assertion for the status code\r",
+              "pm.test('Verify that the showing status code is correct or not',function(){\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "//Assertion for the response time\r",
+              "pm.test('Verify that the showing reponse time is expected or not',function(){\r",
+              "    //pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    pm.expect(pm.response.responseTime).to.be.within(0,3500);\r",
+              "});\r",
+              "//Assertion for the file size\r",
+              "pm.test('Verify that the showing file size is expected or not',function(){\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(1000);\r",
+              "});\r",
+              "//Assertion for the data format\r",
+              "pm.test('Verify that the showing data format  is json or not',function(){\r",
+              "  pm.response.to.have.jsonBody();\r",
+              "});\r",
+              "//Assertion for status existance\r",
+              "var responseBody = pm.response.json();\r",
+              "\r",
+              "pm.test(\" Verify the response contains status\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"status\");\r",
+              "});\r",
+              "//Assertion for status value\r",
+              "pm.test(\"Verify the response conrains status value\",function(){\r",
+              "    pm.expect(responseBody.status).to.eql(\"true\");\r",
+              "});\r",
+              "//Assertion  for message existance      \r",
+              "pm.test(\" Verify the response contains msg\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"msg\");\r",
+              "});\r",
+              "//Assertion for success message\r",
+              "pm.test(\"Verify the response conrains success message\",function(){\r",
+              "    pm.expect(responseBody.msg).to.eql( \"Add  data success\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "//For the generate House_Number\r",
+              "var num = Math.floor(Math.random() * 99) + 1;\r",
+              "var letter = String.fromCharCode(\r",
+              "    Math.floor(Math.random() * 26) + 65\r",
+              ");\r",
+              "var House_Number = num + \"/\" + letter;\r",
+              "console.log(\"Generated House_Number:\", House_Number);\r",
+              "pm.environment.set(\"hn\", House_Number);\r",
+              "//For the generate City\r",
+              "var City=pm.variables.replaceIn('{{$randomCity}}');\r",
+              "pm.environment.set(\"city\",City);\r",
+              "\r",
+              "//For the generate State\r",
+              "var State=pm.variables.replaceIn('{{$randomStreetName}}');\r",
+              "pm.environment.set(\"state\",State);\r",
+              "\r",
+              "//For the generate Country\r",
+              "var Country=pm.variables.replaceIn('{{$randomCountry}}');\r",
+              "pm.environment.set(\"country\",Country);\r",
+              "\r",
+              "//For the generate PhoneNumber\r",
+              "//For the generate Std_Code1\r",
+              "var Std_Code1=pm.variables.replaceIn('{{$randomInt}}');\r",
+              "pm.environment.set(\"stc1\",Std_Code1);\r",
+              "\r",
+              "//For the generate Home phone1\r",
+              "var Home_phone1=pm.variables.replaceIn('{{$randomPhoneNumber}}');\r",
+              "pm.environment.set(\"hp1\",Home_phone1);\r",
+              "\r",
+              "//For the generate Mobile1\r",
+              "var  Mobile1=pm.variables.replaceIn('{{$randomPhoneNumberExt}}');\r",
+              "pm.environment.set(\"mobile1\", Mobile1);\r",
+              "\r",
+              "//For the generate Std_Code2\r",
+              "var Std_Code2=pm.variables.replaceIn('{{$randomInt}}');\r",
+              "pm.environment.set(\"stc2\",Std_Code2);\r",
+              "\r",
+              "//For the generate Home phone2\r",
+              "var Home_phone2=pm.variables.replaceIn('{{$randomPhoneNumber}}');\r",
+              "pm.environment.set(\"hp2\",Home_phone2);\r",
+              "\r",
+              "//For the generate Mobile2\r",
+              "var  Mobile2=pm.variables.replaceIn('{{$randomPhoneNumberExt}}');\r",
+              "pm.environment.set(\"mobile2\", Mobile2);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Permanent_Address\": {\r\n        \"House_Number\": \"{{hn}}\",\r\n        \"City\": \"{{city}}\",\r\n        \"State\": \"{{state}}\",\r\n        \"Country\": \"{{country}}\",\r\n        \"PhoneNumber\": [\r\n            {\r\n                \"Std_Code\": \"{{stc1}}\",\r\n                \"Home\": \"{{hp1}}\",\r\n                \"Mobile\": \"{{mobile1}}\"\r\n            },\r\n            {\r\n                \"Std_Code\": \"{{stc2}}\",\r\n                \"Home\": \"{{hp2}}\",\r\n                \"Mobile\": \"{{mobile2}}\"\r\n            }\r\n        ]\r\n    },\r\n    //\"Current_Address\": \"Dhaka\",\r\n    \"stId\":{{id}}\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/addresses/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "addresses",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "FINAL_STUDENT_DETAILS",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Assertion for the status code\r",
+              "pm.test('Verify that the showing status code is correct or not',function(){\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "//Assertion for the response time\r",
+              "pm.test('Verify that the showing reponse time is expected or not',function(){\r",
+              "    //pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    pm.expect(pm.response.responseTime).to.be.within(0,3500);\r",
+              "});\r",
+              "//Assertion for the file size\r",
+              "pm.test('Verify that the showing file size is expected or not',function(){\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(1000);\r",
+              "});\r",
+              "//Assertion for the data format\r",
+              "pm.test('Verify that the showing data format  is json or not',function(){\r",
+              "  pm.response.to.have.jsonBody();\r",
+              "});\r",
+              "//Assertion for status existance\r",
+              "var responseBody = pm.response.json();\r",
+              "\r",
+              "pm.test(\" Verify the response contains status\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"status\");\r",
+              "});\r",
+              "//Assertion for status value\r",
+              "pm.test(\"Verify the response conrains status value\",function(){\r",
+              "    pm.expect(responseBody.status).to.eql(\"true\");\r",
+              "});\r",
+              "//Assertion for status value\r",
+              "pm.test(\"Verify the response contains status value\",function(){\r",
+              "    pm.expect(responseBody.status).to.eql(\"true\");\r",
+              "});\r",
+              "pm.test(\"Verify the response contains status value false when record not found\",function(){\r",
+              "    pm.expect(responseBody.status).to.eql(\"false\");\r",
+              "});\r",
+              "//Assertion  for message existance      \r",
+              "pm.test(\" Verify the response contains msg\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"msg\");\r",
+              "});\r",
+              "//Assertion for success message\r",
+              "pm.test(\"Verify the response contains a message when record not found\",function(){\r",
+              "    pm.expect(responseBody.msg).to.eql( \"No File Found\");\r",
+              "});\r",
+              "//var responseBody=pm.response.json();\r",
+              "//Assertion for firstname\r",
+              "pm.test('Verify that the showing firstname is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"fname\")).to.eql(responseBody.data.first_name);\r",
+              "});\r",
+              "//Assertion for middle name\r",
+              "pm.test('Verify that the showing middle name is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"m_name\")).to.eql(responseBody.data.middle_name);\r",
+              "});\r",
+              "//Assertion for lastname\r",
+              "pm.test('Verify that the showing last name is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"lname\")).to.eql(responseBody.data.last_name);\r",
+              "});\r",
+              "//Assertion for the date of birth\r",
+              "pm.test('Verify that the showing date of birth is correct or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"dob\")).to.eql(responseBody.data.date_of_birth);\r",
+              "});\r",
+              "pm.test(\"Verify Technical Details array\", function () {\r",
+              "    pm.expect(responseBody.data.TechnicalDetails).to.be.an(\"array\");\r",
+              "});\r",
+              "pm.test(\"Verify Technical Details properties\", function () {\r",
+              "    var tech = responseBody.data.TechnicalDetails[0];\r",
+              "    pm.expect(tech).to.have.property(\"id\");\r",
+              "    pm.expect(tech).to.have.property(\"language\");\r",
+              "    pm.expect(tech).to.have.property(\"yearexp\");\r",
+              "    pm.expect(tech).to.have.property(\"lastused\");\r",
+              "    pm.expect(tech).to.have.property(\"st_id\");\r",
+              "});\r",
+              "pm.test(\"Verify language array is not empty\", function () {\r",
+              "   var language = responseBody.data.TechnicalDetails[0].language;\r",
+              "     pm.expect(language).to.be.an(\"array\");\r",
+              "    pm.expect(language.length).to.be.above(0);\r",
+              "});\r",
+              "pm.test(\"Verify TechnicalDetails array is not empty\", function () {\r",
+              "    var tech = responseBody.data.TechnicalDetails;\r",
+              "    pm.expect(tech).to.be.an(\"array\");\r",
+              "    pm.expect(tech.length).to.be.above(0);\r",
+              "});\r",
+              "//Assertion for language in TechnicalDetails\r",
+              "pm.test('Verify that the showing language1 is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"lg1\")).to.eql(responseBody.data.TechnicalDetails[0].language[0]);\r",
+              "});\r",
+              "pm.test('Verify that the showing language2 is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"lg2\")).to.eql(responseBody.data.TechnicalDetails[0].language[1]);\r",
+              "});\r",
+              "pm.test('Verify that the showing language3 is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"lg3\")).to.eql(responseBody.data.TechnicalDetails[0].language[2]);\r",
+              "});\r",
+              "//Assertion for yearexp\r",
+              "pm.test('Verify that the showing yearexp is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"yp\").toString()).to.eql(responseBody.data.TechnicalDetails[0].yearexp.toString());\r",
+              "});\r",
+              "//Assertion for lastused time\r",
+              "pm.test('Verify that the showing lastused time is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"lu\")).to.eql(responseBody.data.TechnicalDetails[0].lastused);\r",
+              "});\r",
+              "//Assertion for st_id\r",
+              "pm.test('Verify that the showing st_id is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"id\").toString()).to.eql(responseBody.data.TechnicalDetails[0].st_id.toString());\r",
+              "});\r",
+              "pm.test(\"Verify Address Details properties\", function () {\r",
+              "    var ad = responseBody.data.Address[0]; //ad = Address\r",
+              "   pm.expect(ad).to.have.property(\"Current_Address\"); \r",
+              "   pm.expect(ad).to.have.property(\"Permanent_Address\"); \r",
+              "   pm.expect(ad).to.have.property(\"stId\");\r",
+              "}); \r",
+              "   //Assertion for Permanent Address\r",
+              "   pm.test(\"Verify Permanent Address\", function () {\r",
+              "   var pa = responseBody.data.Address[0].Permanent_Address; //pa = Permanent_Address\r",
+              "    pm.expect(pa).to.have.property(\"House_Number\");\r",
+              "    pm.expect(pa).to.have.property(\"City\");\r",
+              "    pm.expect(pa).to.have.property(\"State\");\r",
+              "    pm.expect(pa).to.have.property(\"Country\");\r",
+              "    pm.expect(pa).to.have.property(\"PhoneNumber\");\r",
+              "});\r",
+              "    //Assertion for phone numbers\r",
+              "    pm.test(\"Verify all phone numbers\", function () {\r",
+              "\r",
+              "    var phones = responseBody.data.Address[0].Permanent_Address.PhoneNumber;\r",
+              "\r",
+              "    pm.expect(phones).to.be.an(\"array\");\r",
+              "    pm.expect(phones.length).to.eql(2);\r",
+              "\r",
+              "    phones.forEach(function(phone) {\r",
+              "        pm.expect(phone).to.have.property(\"Std_Code\");\r",
+              "        pm.expect(phone).to.have.property(\"Home\");\r",
+              "        pm.expect(phone).to.have.property(\"Mobile\");\r",
+              "    });\r",
+              "});\r",
+              "//Assertion for House_Number\r",
+              "pm.test('Verify that the showing House_Number is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"hn\")).to.eql(responseBody.data.Address[0].Permanent_Address.House_Number);\r",
+              "});\r",
+              "//Assertion for City\r",
+              "pm.test('Verify that the showing City is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"city\")).to.eql(responseBody.data.Address[0].Permanent_Address.City);\r",
+              "});\r",
+              "//Assertion for State\r",
+              "pm.test('Verify that the showing State is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"state\")).to.eql(responseBody.data.Address[0].Permanent_Address.State);\r",
+              "});\r",
+              "//Assertion for Country\r",
+              "pm.test('Verify that the showing Country is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"country\")).to.eql(responseBody.data.Address[0].Permanent_Address.Country);\r",
+              "});\r",
+              "//Assertion for Std_Code1\r",
+              "pm.test('Verify that the showing Std_Code1 is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"stc1\")).to.eql(responseBody.data.Address[0].Permanent_Address.PhoneNumber[0].Std_Code);\r",
+              "});\r",
+              "//Assertion for Std_Code2\r",
+              "pm.test('Verify that the showing Std_Code2 is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"stc2\")).to.eql(responseBody.data.Address[0].Permanent_Address.PhoneNumber[1].Std_Code);\r",
+              "});\r",
+              "//Assertion for Home phone2\r",
+              "pm.test('Verify that the showing Home phone1 is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"hp1\")).to.eql(responseBody.data.Address[0].Permanent_Address.PhoneNumber[0].Home);\r",
+              "});\r",
+              "//Assertion for Home phone2\r",
+              "pm.test('Verify that the showing Home phone2 is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"hp2\")).to.eql(responseBody.data.Address[0].Permanent_Address.PhoneNumber[1].Home);\r",
+              "});\r",
+              "//Assertion for Mobile1\r",
+              "pm.test('Verify that the showing Mobile2 is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"mobile1\")).to.eql(responseBody.data.Address[0].Permanent_Address.PhoneNumber[0].Mobile);\r",
+              "});\r",
+              "//Assertion for Mobile2\r",
+              "pm.test('Verify that the showing Mobile2 is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"mobile2\")).to.eql(responseBody.data.Address[0].Permanent_Address.PhoneNumber[1].Mobile);\r",
+              "});\r",
+              "//Assertion for StudentId\r",
+              "pm.test('Verify that the showing StudentId is expected or not',function(){\r",
+              "    pm.expect(pm.environment.get(\"id\").toString()).to.eql(responseBody.data.Address[0].stId.toString());\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/FinalStudentDetails/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "FinalStudentDetails",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeleteStudentDetails",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Assertion for the status code\r",
+              "pm.test('Verify that the showing status code is correct or not',function(){\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "//Assertion for the response time\r",
+              "pm.test('Verify that the showing reponse time is expected or not',function(){\r",
+              "    //pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    pm.expect(pm.response.responseTime).to.be.within(0,3500);\r",
+              "});\r",
+              "//Assertion for the file size\r",
+              "pm.test('Verify that the showing file size is expected or not',function(){\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(1000);\r",
+              "});\r",
+              "//Assertion for the data format\r",
+              "pm.test('Verify that the showing data format  is json or not',function(){\r",
+              "  pm.response.to.have.jsonBody();\r",
+              "});\r",
+              "//Assertion for status existance\r",
+              "var responseBody = pm.response.json();\r",
+              "\r",
+              "pm.test(\" Verify the response contains status\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"status\");\r",
+              "});\r",
+              "//Assertion  for message existance      \r",
+              "pm.test(\" Verify the response contains msg\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"msg\");\r",
+              "});\r",
+              "\r",
+              "//Assertion for status value when record is  found\r",
+              "//pm.test(\"Verify the response conrains status value true when record is found\",function(){\r",
+              "  //  pm.expect(responseBody.status).to.eql(\"true\");\r",
+              "//});\r",
+              "//Assertion for success message\r",
+              "//pm.test(\"Verify the response contains success message when record is  found\",function(){\r",
+              "    //pm.expect(responseBody.msg).to.eql( \"Delete  data success\");\r",
+              "//});\r",
+              "//Assertion for status value when record is not found\r",
+              "//pm.test(\"Verify the response conrains status  value false when record is not found\", function () {\r",
+              "  //  pm.expect(responseBody.status).to.eql(\"false\");\r",
+              "//});\r",
+              "//Assertion for success message when record is not found\r",
+              "//pm.test(\"Verify the response contains success message when record is not found\",function(){\r",
+              "  //  pm.expect(responseBody.msg).to.eql( \"record not found\");\r",
+              "//});\r",
+              "\r",
+              "\r",
+              "//Assertion for delete student details in one script for both\r",
+              "pm.test(\"Verify delete response\", function () {\r",
+              "\r",
+              "    if (responseBody.status === \"true\") {\r",
+              "        pm.expect(responseBody.msg.trim()).to.eql(\"Delete  data success\".trim());\r",
+              "       // pm.expect(responseBody.msg).to.eql( \"Delete  data success\");\r",
+              "    } else {\r",
+              "        pm.expect(responseBody.status).to.eql(\"false\");\r",
+              "        pm.expect(responseBody.msg.trim()).to.eql(\"record not found\");\r",
+              "       // pm.expect(responseBody.msg).to.eql( \"record not found\");\r",
+              "    }\r",
+              "\r",
+              "});\r",
+              "// Assertion for required properties\r",
+              "pm.test(\"Verify response property count\", function () {\r",
+              "    pm.expect(Object.keys(responseBody).length).to.eql(2);\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/studentsDetails/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "studentsDetails",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetSpecificStudent",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Assertion for the status code\r",
+              "pm.test('Verify that the showing status code is correct or not',function(){\r",
+              "    pm.expect(pm.response.code).to.eql(200);\r",
+              "});\r",
+              "//Assertion for the response time\r",
+              "pm.test('Verify that the showing reponse time is expected or not',function(){\r",
+              "    //pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    pm.expect(pm.response.responseTime).to.be.within(0,3500);\r",
+              "});\r",
+              "//Assertion for the file size\r",
+              "pm.test('Verify that the showing file size is expected or not',function(){\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(1000);\r",
+              "});\r",
+              "//Assertion for the data format\r",
+              "pm.test('Verify that the showing data format  is json or not',function(){\r",
+              "  pm.response.to.have.jsonBody();\r",
+              "});\r",
+              "//Assertion for status existance\r",
+              "var responseBody = pm.response.json();\r",
+              "pm.test(\" Verify the response contains status\", function () {\r",
+              "    pm.expect(responseBody).to.have.property(\"status\");\r",
+              "});\r",
+              "//Assertion for status value when record is  found\r",
+              "pm.test(\"Verify the response contains status value true when record is  found\",function(){\r",
+              "    pm.expect(responseBody.status).to.eql(\"true\");\r",
+              "});\r",
+              "//Assertion for status value when record is not found\r",
+              "pm.test(\"Verify the response conrains status  value false when record is not found\", function () {\r",
+              "    pm.expect(responseBody.status).to.eql(\"false\");\r",
+              "});\r",
+              "//Assertion for success message when record is not found\r",
+              "pm.test(\"Verify the response contains success message when record is not found\",function(){\r",
+              "    pm.expect(responseBody.msg).to.eql( \"No data Found\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/studentsDetails/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "studentsDetails",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
